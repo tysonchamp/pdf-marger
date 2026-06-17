@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.10)
 project(pdf_merger)
 
-set(CMAKE_CXX_STANDARD 11)
+set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # Try to find qpdf package (standard for vcpkg / macOS)
@@ -9,7 +9,13 @@ find_package(qpdf QUIET)
 
 if(qpdf_FOUND)
     add_executable(pdf_merger pdf_merger.cpp)
-    target_link_libraries(pdf_merger PRIVATE qpdf::qpdf)
+    if(TARGET qpdf::qpdf)
+        target_link_libraries(pdf_merger PRIVATE qpdf::qpdf)
+    elseif(TARGET qpdf::libqpdf)
+        target_link_libraries(pdf_merger PRIVATE qpdf::libqpdf)
+    else()
+        target_link_libraries(pdf_merger PRIVATE qpdf)
+    endif()
 else()
     # Fallback to pkg-config for Linux systems
     find_package(PkgConfig REQUIRED)

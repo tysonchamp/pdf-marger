@@ -18,7 +18,7 @@ A fast, lightweight, and cross-platform command-line utility for merging multipl
 ## Prerequisites
 
 Before building the tool, you will need:
-1. **C++ Compiler**: `g++`, `clang++`, or MSVC (supports C++11 or higher).
+1. **C++ Compiler**: `g++`, `clang++`, or MSVC (supports C++17 or higher).
 2. **CMake**: Build system (version 3.10+).
 3. **QPDF Library**: The C++ library used for safe PDF parsing and merging.
 
